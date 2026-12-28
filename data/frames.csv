@@ -1,0 +1,27 @@
+id,name,node,sender,period_ms,length,about,decoded
+0x0C2,SteeringAngle,SAS,датчик кута керма,10,6,кут і швидкість повороту керма,yes
+0x161,EcmToGearbox,ECM,ECM (мотор),10,5,дані мотора для коробки,yes
+0x181,EcmFast,ECM,ECM (мотор),10,8,"оберти, педаль газу, гальмо, зчеплення",yes
+0x1F9,EcmSystem,ECM,ECM (мотор),10,5,"стан мотора, вентилятори, обмеження споживачів",yes
+0x215,UpcFast,UPC,UPC (блок під капотом),20,4,"нейтраль, задня, генератор",yes
+0x244,EspControl,ABS,ABS/ESP,20,7,робота ESP і протибуксувальної,yes
+0x284,WheelsFront,ABS,ABS/ESP,20,8,передні колеса й швидкість,yes
+0x285,WheelsRear,ABS,ABS/ESP,20,8,задні колеса,yes
+0x2A0,VehicleDynamics,ABS,ABS/ESP,20,5,прискорення й швидкість повороту кузова,yes
+0x354,AbsGeneral,ABS,ABS/ESP,40,8,"швидкість машини, пройдений шлях, лампи ABS/ESP",yes
+0x35D,UchSystem,UCH,UCH (блок салону),100,8,"запити блока салону: клімат, двірники, сон шини, запуск",yes
+0x374,Climate,CLIM,клімат,50,3,стан клімату,yes
+0x500,ImmobiliserUch,UCH,UCH (блок салону),100,5,іммобілайзер,no
+0x505,SteeringLockUch,UCH,UCH (блок салону),100,4,замок керма,no
+0x511,ImmobiliserEcm,ECM,ECM (мотор),100,7,іммобілайзер,no
+0x551,EcmGeneral,ECM,ECM (мотор),100,7,"температура мотора, витрата, лампа Check Engine",yes
+0x581,SteeringLock,ESCL,замок керма,100,4,замок керма,no
+0x5C5,ClusterGeneral,CLUSTER,щиток приладів,100,8,"ручник, пробіг, пальне",yes
+0x5E4,EpsGeneral,EPS,підсилювач керма,100,1,несправність підсилювача,yes
+0x5FD,Odometer5FD,UNKNOWN,невідомо,,8,ймовірно пробіг; у наших записах кадру немає,yes
+0x60D,UchGeneral,UCH,UCH (блок салону),100,8,"двері, світло, поворотники, замки, запалювання, температура надворі",yes
+0x625,UpcGeneral,UPC,UPC (блок під капотом),100,4,"що справді ввімкнено: лампи, компресор, двірники; напруга",yes
+0x645,ClusterBacklight,CLUSTER,щиток приладів,100,3,яскравість підсвітки,yes
+0x651,AirbagGeneral,AIRBAG,блок подушок,100,2,"ремені, подушки",yes
+0x684,RoofGeneral,ROOF,UCT (блок даху),100,2,складаний дах купе-кабріолета,yes
+0x715,ClusterBackup,CLUSTER,щиток приладів,1000,6,"копія пробігу, рівень оливи, до ТО",yes

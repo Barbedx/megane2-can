@@ -1,0 +1,391 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: ABS AIRBAG CLIM CLUSTER ECM EPS ESCL ROOF SAS UCH UNKNOWN UPC
+
+BO_ 194 SteeringAngle: 6 SAS
+ SG_ SteeringAngle : 7|16@0+ (0.1,-3276.7) [-3276.7|3276.8] "deg" Vector__XXX
+ SG_ SteeringRate : 23|16@0+ (0.1,-3276.7) [-3276.7|3276.8] "deg/s" Vector__XXX
+ SG_ SteeringSensorStatus : 38|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ SteeringCounter : 35|4@0+ (1,0) [0|15] "" Vector__XXX
+
+BO_ 353 EcmToGearbox: 5 ECM
+ SG_ AcceleratorPedalFiltered : 39|8@0+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 385 EcmFast: 8 ECM
+ SG_ EngineSpeed : 7|16@0+ (0.125,0) [0|8191.875] "rpm" Vector__XXX
+ SG_ EngineTorque : 23|8@0+ (0.5,-25) [-25|102.5] "%" Vector__XXX
+ SG_ AcceleratorPedal : 31|8@0+ (0.423,-6.768) [-6.768|101.097] "%" Vector__XXX
+ SG_ ClutchPedal : 44|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ BrakePedal : 41|2@0+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 505 EcmSystem: 5 ECM
+ SG_ EngineFanRequest : 7|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ EngineState : 5|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ AcCompressorCommand : 3|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ LoadShedding : 1|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ MaxPowerAllowed : 12|5@0+ (100,0) [0|3100] "W" Vector__XXX
+ SG_ EngineSpeedCopy : 23|16@0+ (0.125,0) [0|8191.875] "rpm" Vector__XXX
+
+BO_ 533 UpcFast: 4 UPC
+ SG_ AlternatorLoad : 7|8@0+ (0.390625,0) [0|99.609375] "%" Vector__XXX
+ SG_ ReverseGearUpc : 15|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ NeutralGear : 13|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ EngineFanState : 11|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ AlternatorRotorCurrent : 23|8@0+ (0.0472,0) [0|12.036] "A" Vector__XXX
+
+BO_ 580 EspControl: 7 ABS
+ SG_ EspFault : 25|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ EspDisabled : 24|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ TractionControlActive : 47|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ EspActive : 46|1@0+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 644 WheelsFront: 8 ABS
+ SG_ WheelSpeedFR : 7|16@0+ (0.0417,0) [0|2732.8095] "rpm" Vector__XXX
+ SG_ WheelSpeedFL : 23|16@0+ (0.0417,0) [0|2732.8095] "rpm" Vector__XXX
+ SG_ VehicleSpeedCopy : 39|16@0+ (0.01,0) [0|655.35] "km/h" Vector__XXX
+ SG_ FrontWheelsCounter : 55|8@0+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 645 WheelsRear: 8 ABS
+ SG_ WheelSpeedRR : 7|16@0+ (0.0417,0) [0|2732.8095] "rpm" Vector__XXX
+ SG_ WheelSpeedRL : 23|16@0+ (0.0417,0) [0|2732.8095] "rpm" Vector__XXX
+ SG_ VehicleSpeedInt : 39|8@0+ (1,0) [0|255] "km/h" Vector__XXX
+ SG_ RearWheelsCounter : 55|8@0+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 672 VehicleDynamics: 5 ABS
+ SG_ AccelLongitudinal : 7|8@0+ (0.05,-10) [-10|2.75] "m/s2" Vector__XXX
+ SG_ AccelLateral : 15|16@0+ (0.004,-131.068) [-131.068|131.072] "g" Vector__XXX
+ SG_ YawRate : 31|16@0+ (0.2,-6553.4) [-6553.4|6553.6] "deg/s" Vector__XXX
+
+BO_ 852 AbsGeneral: 8 ABS
+ SG_ VehicleSpeed : 7|16@0+ (0.01,0) [0|655.35] "km/h" Vector__XXX
+ SG_ DistanceCounter : 23|16@0+ (0.1,0) [0|6553.5] "m" Vector__XXX
+ SG_ EspLampState : 39|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ AbsLampState : 36|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ AbsActive : 54|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BrakePedalAbs : 53|2@0+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 861 UchSystem: 8 UCH
+ SG_ FastIdleRequest : 5|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ RearDefrostRequest : 2|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ AcRequest : 0|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BusSleepOrder : 9|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ WiperRequest : 23|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ HeaterPower : 28|5@0+ (100,0) [0|3100] "W" Vector__XXX
+ SG_ VehicleRolling : 38|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BrakePedalUch : 37|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ SunLight : 47|8@0+ (1000,0) [0|255000] "lux" Vector__XXX
+ SG_ RoofStateCopy : 52|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ StartButton : 50|1@0+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 884 Climate: 3 CLIM
+ SG_ BlownAirSetpoint : 7|8@0+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ CabinFanState : 14|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ AcSelected : 12|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ EvaporatorTemp : 23|8@0+ (0.5,-40) [-40|87.5] "degC" Vector__XXX
+
+BO_ 1280 ImmobiliserUch: 5 UCH
+
+BO_ 1285 SteeringLockUch: 4 UCH
+
+BO_ 1297 ImmobiliserEcm: 7 ECM
+
+BO_ 1361 EcmGeneral: 7 ECM
+ SG_ CoolantTemp : 7|8@0+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ FuelUsedCounter : 15|8@0+ (80,0) [0|20400] "mm3" Vector__XXX
+ SG_ IdleSpeedSetpoint : 23|8@0+ (8,0) [0|2040] "rpm" Vector__XXX
+ SG_ MilRequest : 30|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ CoolantOverheat : 28|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ InjectionFault1 : 26|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ InjectionFault2 : 25|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CruiseSetSpeed : 39|8@0+ (1,0) [0|255] "km/h" Vector__XXX
+ SG_ CruiseState : 46|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ EngineStateCopy : 41|2@0+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 1409 SteeringLock: 4 ESCL
+
+BO_ 1477 ClusterGeneral: 8 CLUSTER
+ SG_ ClusterSleepReady : 7|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ LowFuel : 5|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BrakeCircuitFault : 3|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ Handbrake : 2|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ FuelGaugeDiag : 1|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ Odometer : 15|24@0+ (1,0) [0|16777215] "km" Vector__XXX
+ SG_ FuelLevel : 62|7@0+ (1,0) [0|127] "l" Vector__XXX
+
+BO_ 1508 EpsGeneral: 1 EPS
+ SG_ PowerSteeringFault : 2|2@0+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 1533 Odometer5FD: 8 UNKNOWN
+ SG_ OdometerAlt : 7|24@0+ (1,0) [0|16777215] "km" Vector__XXX
+
+BO_ 1549 UchGeneral: 8 UCH
+ SG_ TrunkOpen : 7|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ DoorRROpen : 6|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ DoorRLOpen : 5|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ DoorFROpen : 4|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ DoorFLOpen : 3|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ PositionLightsRequest : 2|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ DippedBeamRequest : 1|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ IndicatorRight : 14|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ IndicatorLeft : 13|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ MainBeamRequest : 11|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ IgnitionOn : 10|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ AccessorySupply : 9|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ FrontFogRequest : 8|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ DoorsLocked : 20|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ TrunkLocked : 19|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ RearFogOn : 18|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ RearDefrostManual : 30|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ OutsideTemp : 39|8@0+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ CoolantTempCopy : 47|8@0+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ ReverseGear : 53|2@0+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 1573 UpcGeneral: 4 UPC
+ SG_ IgnitionOnUpc : 7|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ WiperMotorState : 3|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ WiperParked : 1|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ RearDefrostOn : 0|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ AcCompressorOn : 15|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ PositionLightsOn : 14|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ DippedBeamOn : 13|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ MainBeamOn : 12|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ FrontFogOn : 11|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BatteryVoltage : 23|8@0+ (0.0625,0) [0|15.9375] "V" Vector__XXX
+ SG_ OilPressureSwitch : 31|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ ChargeLamp : 29|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ UpcSleepReady : 25|2@0+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 1605 ClusterBacklight: 3 CLUSTER
+ SG_ DashBacklight : 15|8@0+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1617 AirbagGeneral: 2 AIRBAG
+ SG_ AirbagFault : 0|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ PassengerAirbagOff : 1|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ DriverBelt : 9|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ PassengerPresence : 13|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ PassengerBelt : 15|2@0+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 1668 RoofGeneral: 2 ROOF
+ SG_ RoofState : 7|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ RoofFault : 3|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ WindowCommand : 2|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ RoofConditionsMissing : 15|1@0+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1813 ClusterBackup: 6 CLUSTER
+ SG_ OdometerBackup : 7|24@0+ (1,0) [0|16777215] "km" Vector__XXX
+ SG_ MilState : 31|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ OilLevel : 29|4@0+ (1,0) [0|15] "" Vector__XXX
+ SG_ FuelLevelBackup : 39|7@0+ (1,0) [0|127] "l" Vector__XXX
+ SG_ ServiceDistance : 47|8@0+ (150,0) [0|38250] "km" Vector__XXX
+
+CM_ "Renault Megane II, main CAN bus, 500 kbit/s. READ ONLY: do not transmit on this bus. Source: https://github.com/Barbedx/megane2-can, CC BY 4.0.";
+CM_ SG_ 194 SteeringAngle "Status: verified on car. Raw 65535 = no value.";
+CM_ SG_ 194 SteeringRate "Status: verified on car. Raw 65535 = no value.";
+CM_ SG_ 194 SteeringSensorStatus "Status: from matrix, not verified on car.";
+VAL_ 194 SteeringSensorStatus 0 "not calibrated, not indexed" 1 "not calibrated, indexed" 2 "fault" 4 "calibrated, not initialised" 5 "ok" ;
+CM_ SG_ 194 SteeringCounter "Status: verified on car.";
+CM_ SG_ 353 AcceleratorPedalFiltered "Status: from matrix, not verified on car.";
+CM_ SG_ 385 EngineSpeed "Status: verified on car.";
+CM_ SG_ 385 EngineTorque "Status: from matrix, not verified on car.";
+CM_ SG_ 385 AcceleratorPedal "Status: assumption.";
+CM_ SG_ 385 ClutchPedal "Status: verified on car.";
+VAL_ 385 ClutchPedal 0 "no" 1 "yes" 2 "reserved" 3 "invalid" ;
+CM_ SG_ 385 BrakePedal "Status: verified on car.";
+VAL_ 385 BrakePedal 0 "no" 1 "yes" 2 "reserved" 3 "invalid" ;
+CM_ SG_ 505 EngineFanRequest "Status: from matrix, not verified on car.";
+VAL_ 505 EngineFanRequest 0 "off" 1 "low" 2 "medium" 3 "high" ;
+CM_ SG_ 505 EngineState "Status: verified on car.";
+VAL_ 505 EngineState 0 "stopped" 1 "stalled or stopping" 2 "running" 3 "cranking" ;
+CM_ SG_ 505 AcCompressorCommand "Status: verified on car.";
+VAL_ 505 AcCompressorCommand 0 "no" 1 "yes" ;
+CM_ SG_ 505 LoadShedding "Status: from matrix, not verified on car.";
+VAL_ 505 LoadShedding 0 "none" 1 "no changes allowed" 2 "cut loads" 3 "invalid" ;
+CM_ SG_ 505 MaxPowerAllowed "Status: from matrix, not verified on car.";
+CM_ SG_ 505 EngineSpeedCopy "Status: verified on car.";
+CM_ SG_ 533 AlternatorLoad "Status: from matrix, not verified on car.";
+CM_ SG_ 533 ReverseGearUpc "Status: verified on car.";
+VAL_ 533 ReverseGearUpc 0 "no" 1 "yes" 2 "reserved" 3 "invalid" ;
+CM_ SG_ 533 NeutralGear "Status: verified on car.";
+VAL_ 533 NeutralGear 0 "no" 1 "yes" 2 "not fitted" 3 "invalid" ;
+CM_ SG_ 533 EngineFanState "Status: from matrix, not verified on car.";
+VAL_ 533 EngineFanState 0 "off" 1 "low" 2 "medium" 3 "high" ;
+CM_ SG_ 533 AlternatorRotorCurrent "Status: from matrix, not verified on car.";
+CM_ SG_ 580 EspFault "Status: from matrix, not verified on car.";
+VAL_ 580 EspFault 0 "no" 1 "yes" ;
+CM_ SG_ 580 EspDisabled "Status: from matrix, not verified on car.";
+VAL_ 580 EspDisabled 0 "no" 1 "yes" ;
+CM_ SG_ 580 TractionControlActive "Status: from matrix, not verified on car.";
+VAL_ 580 TractionControlActive 0 "no" 1 "yes" ;
+CM_ SG_ 580 EspActive "Status: from matrix, not verified on car.";
+VAL_ 580 EspActive 0 "no" 1 "yes" ;
+CM_ SG_ 644 WheelSpeedFR "Status: verified on car.";
+CM_ SG_ 644 WheelSpeedFL "Status: verified on car.";
+CM_ SG_ 644 VehicleSpeedCopy "Status: verified on car.";
+CM_ SG_ 644 FrontWheelsCounter "Status: verified on car.";
+CM_ SG_ 645 WheelSpeedRR "Status: verified on car.";
+CM_ SG_ 645 WheelSpeedRL "Status: verified on car.";
+CM_ SG_ 645 VehicleSpeedInt "Status: verified on car.";
+CM_ SG_ 645 RearWheelsCounter "Status: verified on car.";
+CM_ SG_ 672 AccelLongitudinal "Status: verified on car.";
+CM_ SG_ 672 AccelLateral "Status: verified on car.";
+CM_ SG_ 672 YawRate "Status: verified on car.";
+CM_ SG_ 852 VehicleSpeed "Status: verified on car.";
+CM_ SG_ 852 DistanceCounter "Status: verified on car.";
+CM_ SG_ 852 EspLampState "Status: from matrix, not verified on car.";
+VAL_ 852 EspLampState 0 "ok or not fitted" 1 "fault" 2 "disabled" 3 "not programmed" 4 "active" 5 "active with fault" 7 "calibration" ;
+CM_ SG_ 852 AbsLampState "Status: from matrix, not verified on car.";
+VAL_ 852 AbsLampState 0 "ok or not fitted" 1 "fault" 2 "not programmed" 3 "calibration" ;
+CM_ SG_ 852 AbsActive "Status: from matrix, not verified on car.";
+VAL_ 852 AbsActive 0 "no" 1 "yes" ;
+CM_ SG_ 852 BrakePedalAbs "Status: verified on car.";
+VAL_ 852 BrakePedalAbs 0 "no" 1 "yes" 2 "reserved" 3 "invalid" ;
+CM_ SG_ 861 FastIdleRequest "Status: from matrix, not verified on car.";
+VAL_ 861 FastIdleRequest 0 "no" 1 "yes" ;
+CM_ SG_ 861 RearDefrostRequest "Status: verified on car.";
+VAL_ 861 RearDefrostRequest 0 "no" 1 "reserved" 2 "by ECM" 3 "by driver" ;
+CM_ SG_ 861 AcRequest "Status: verified on car.";
+VAL_ 861 AcRequest 0 "no" 1 "yes" ;
+CM_ SG_ 861 BusSleepOrder "Status: verified on car.";
+VAL_ 861 BusSleepOrder 0 "sleep" 3 "stay awake" ;
+CM_ SG_ 861 WiperRequest "Status: verified on car.";
+VAL_ 861 WiperRequest 0 "off" 1 "forced stop" 2 "one slow wipe" 3 "one fast wipe" 4 "invalid" 6 "slow" 7 "fast" ;
+CM_ SG_ 861 HeaterPower "Status: from matrix, not verified on car. Raw 31 = no value.";
+CM_ SG_ 861 VehicleRolling "Status: verified on car.";
+VAL_ 861 VehicleRolling 0 "no" 1 "yes" ;
+CM_ SG_ 861 BrakePedalUch "Status: verified on car.";
+VAL_ 861 BrakePedalUch 0 "no" 1 "yes" 2 "reserved" 3 "invalid" ;
+CM_ SG_ 861 SunLight "Status: from matrix, not verified on car.";
+CM_ SG_ 861 RoofStateCopy "Status: verified on car.";
+VAL_ 861 RoofStateCopy 0 "closed" 1 "not closed" 2 "not fitted" 3 "invalid" ;
+CM_ SG_ 861 StartButton "Status: verified on car.";
+VAL_ 861 StartButton 0 "no" 1 "yes" ;
+CM_ SG_ 884 BlownAirSetpoint "Status: from matrix, not verified on car. Raw 255 = no value.";
+CM_ SG_ 884 CabinFanState "Status: verified on car.";
+VAL_ 884 CabinFanState 0 "off" 1 "on" 2 "invalid" 3 "invalid" ;
+CM_ SG_ 884 AcSelected "Status: verified on car.";
+VAL_ 884 AcSelected 0 "no" 1 "yes" ;
+CM_ SG_ 884 EvaporatorTemp "Status: from matrix, not verified on car. Raw 255 = no value.";
+CM_ SG_ 1361 CoolantTemp "Status: verified on car. Raw 255 = no value.";
+CM_ SG_ 1361 FuelUsedCounter "Status: from matrix, not verified on car.";
+CM_ SG_ 1361 IdleSpeedSetpoint "Status: verified on car.";
+CM_ SG_ 1361 MilRequest "Status: verified on car.";
+VAL_ 1361 MilRequest 0 "off" 1 "on" 2 "blinking" 3 "lamp test" ;
+CM_ SG_ 1361 CoolantOverheat "Status: from matrix, not verified on car.";
+VAL_ 1361 CoolantOverheat 0 "no" 1 "yes" ;
+CM_ SG_ 1361 InjectionFault1 "Status: verified on car.";
+VAL_ 1361 InjectionFault1 0 "no" 1 "yes" ;
+CM_ SG_ 1361 InjectionFault2 "Status: from matrix, not verified on car.";
+VAL_ 1361 InjectionFault2 0 "no" 1 "yes" ;
+CM_ SG_ 1361 CruiseSetSpeed "Status: from matrix, not verified on car. Raw 254 = no value.";
+CM_ SG_ 1361 CruiseState "Status: from matrix, not verified on car.";
+VAL_ 1361 CruiseState 0 "off" 1 "limiter active" 2 "limiter waiting" 3 "limiter fault" 4 "cruise active" 5 "cruise waiting" 6 "cruise fault" 7 "not fitted" ;
+CM_ SG_ 1361 EngineStateCopy "Status: verified on car.";
+VAL_ 1361 EngineStateCopy 0 "stopped" 1 "stalled or stopping" 2 "running" 3 "cranking" ;
+CM_ SG_ 1477 ClusterSleepReady "Status: from matrix, not verified on car.";
+VAL_ 1477 ClusterSleepReady 1 "not ready" 2 "ready" ;
+CM_ SG_ 1477 LowFuel "Status: verified on car.";
+VAL_ 1477 LowFuel 0 "no" 1 "yes" ;
+CM_ SG_ 1477 BrakeCircuitFault "Status: from matrix, not verified on car.";
+VAL_ 1477 BrakeCircuitFault 0 "no" 1 "yes" ;
+CM_ SG_ 1477 Handbrake "Status: verified on car.";
+VAL_ 1477 Handbrake 0 "no" 1 "yes" ;
+CM_ SG_ 1477 FuelGaugeDiag "Status: from matrix, not verified on car.";
+VAL_ 1477 FuelGaugeDiag 0 "ok" 1 "open circuit" 2 "short circuit" ;
+CM_ SG_ 1477 Odometer "Status: verified on car.";
+CM_ SG_ 1477 FuelLevel "Status: verified on car.";
+CM_ SG_ 1508 PowerSteeringFault "Status: from matrix, not verified on car.";
+VAL_ 1508 PowerSteeringFault 0 "ok" 1 "minor" 2 "major" 3 "diagnostic mode" ;
+CM_ SG_ 1533 OdometerAlt "Status: assumption.";
+CM_ SG_ 1549 TrunkOpen "Status: verified on car.";
+VAL_ 1549 TrunkOpen 0 "no" 1 "yes" ;
+CM_ SG_ 1549 DoorRROpen "Status: from matrix, not verified on car.";
+VAL_ 1549 DoorRROpen 0 "no" 1 "yes" ;
+CM_ SG_ 1549 DoorRLOpen "Status: from matrix, not verified on car.";
+VAL_ 1549 DoorRLOpen 0 "no" 1 "yes" ;
+CM_ SG_ 1549 DoorFROpen "Status: verified on car.";
+VAL_ 1549 DoorFROpen 0 "no" 1 "yes" ;
+CM_ SG_ 1549 DoorFLOpen "Status: verified on car.";
+VAL_ 1549 DoorFLOpen 0 "no" 1 "yes" ;
+CM_ SG_ 1549 PositionLightsRequest "Status: verified on car.";
+VAL_ 1549 PositionLightsRequest 0 "no" 1 "yes" ;
+CM_ SG_ 1549 DippedBeamRequest "Status: verified on car.";
+VAL_ 1549 DippedBeamRequest 0 "no" 1 "yes" ;
+CM_ SG_ 1549 IndicatorRight "Status: verified on car.";
+VAL_ 1549 IndicatorRight 0 "no" 1 "yes" ;
+CM_ SG_ 1549 IndicatorLeft "Status: verified on car.";
+VAL_ 1549 IndicatorLeft 0 "no" 1 "yes" ;
+CM_ SG_ 1549 MainBeamRequest "Status: verified on car.";
+VAL_ 1549 MainBeamRequest 0 "no" 1 "yes" ;
+CM_ SG_ 1549 IgnitionOn "Status: verified on car.";
+VAL_ 1549 IgnitionOn 0 "no" 1 "yes" ;
+CM_ SG_ 1549 AccessorySupply "Status: verified on car.";
+VAL_ 1549 AccessorySupply 0 "no" 1 "yes" ;
+CM_ SG_ 1549 FrontFogRequest "Status: verified on car.";
+VAL_ 1549 FrontFogRequest 0 "no" 1 "yes" ;
+CM_ SG_ 1549 DoorsLocked "Status: verified on car.";
+VAL_ 1549 DoorsLocked 0 "no" 1 "yes" ;
+CM_ SG_ 1549 TrunkLocked "Status: verified on car.";
+VAL_ 1549 TrunkLocked 0 "no" 1 "yes" ;
+CM_ SG_ 1549 RearFogOn "Status: verified on car.";
+VAL_ 1549 RearFogOn 0 "no" 1 "yes" ;
+CM_ SG_ 1549 RearDefrostManual "Status: from matrix, not verified on car.";
+VAL_ 1549 RearDefrostManual 0 "no" 1 "yes" ;
+CM_ SG_ 1549 OutsideTemp "Status: verified on car. Raw 255 = no value.";
+CM_ SG_ 1549 CoolantTempCopy "Status: verified on car. Raw 255 = no value.";
+CM_ SG_ 1549 ReverseGear "Status: verified on car.";
+VAL_ 1549 ReverseGear 0 "no" 1 "yes" 2 "invalid" 3 "reserved" ;
+CM_ SG_ 1573 IgnitionOnUpc "Status: verified on car.";
+VAL_ 1573 IgnitionOnUpc 0 "no" 1 "yes" ;
+CM_ SG_ 1573 WiperMotorState "Status: verified on car.";
+VAL_ 1573 WiperMotorState 0 "off" 1 "slow" 2 "fast" 3 "invalid" ;
+CM_ SG_ 1573 WiperParked "Status: from matrix, not verified on car.";
+VAL_ 1573 WiperParked 0 "no" 1 "yes" ;
+CM_ SG_ 1573 RearDefrostOn "Status: verified on car.";
+VAL_ 1573 RearDefrostOn 0 "no" 1 "yes" ;
+CM_ SG_ 1573 AcCompressorOn "Status: verified on car.";
+VAL_ 1573 AcCompressorOn 0 "no" 1 "yes" ;
+CM_ SG_ 1573 PositionLightsOn "Status: verified on car.";
+VAL_ 1573 PositionLightsOn 0 "no" 1 "yes" ;
+CM_ SG_ 1573 DippedBeamOn "Status: verified on car.";
+VAL_ 1573 DippedBeamOn 0 "no" 1 "yes" ;
+CM_ SG_ 1573 MainBeamOn "Status: verified on car.";
+VAL_ 1573 MainBeamOn 0 "no" 1 "yes" ;
+CM_ SG_ 1573 FrontFogOn "Status: verified on car.";
+VAL_ 1573 FrontFogOn 0 "no" 1 "yes" ;
+CM_ SG_ 1573 BatteryVoltage "Status: verified on car.";
+CM_ SG_ 1573 OilPressureSwitch "Status: from matrix, not verified on car.";
+VAL_ 1573 OilPressureSwitch 0 "no" 1 "yes" ;
+CM_ SG_ 1573 ChargeLamp "Status: from matrix, not verified on car.";
+VAL_ 1573 ChargeLamp 0 "no" 1 "yes" ;
+CM_ SG_ 1573 UpcSleepReady "Status: verified on car.";
+VAL_ 1573 UpcSleepReady 1 "not ready" 2 "ready" ;
+CM_ SG_ 1605 DashBacklight "Status: verified on car. Raw 255 = no value.";
+CM_ SG_ 1617 AirbagFault "Status: from matrix, not verified on car.";
+VAL_ 1617 AirbagFault 0 "no" 1 "yes" ;
+CM_ SG_ 1617 PassengerAirbagOff "Status: from matrix, not verified on car.";
+VAL_ 1617 PassengerAirbagOff 0 "no" 1 "yes" ;
+CM_ SG_ 1617 DriverBelt "Status: verified on car.";
+VAL_ 1617 DriverBelt 0 "buckled" 1 "unbuckled" 2 "reserved" 3 "reserved" ;
+CM_ SG_ 1617 PassengerPresence "Status: from matrix, not verified on car.";
+VAL_ 1617 PassengerPresence 0 "present" 1 "not present" 2 "reserved" 3 "reserved" ;
+CM_ SG_ 1617 PassengerBelt "Status: from matrix, not verified on car.";
+VAL_ 1617 PassengerBelt 0 "buckled" 1 "unbuckled" 2 "reserved" 3 "reserved" ;
+CM_ SG_ 1668 RoofState "Status: verified on car.";
+VAL_ 1668 RoofState 0 "closed" 1 "open" 2 "closing" 3 "opening" ;
+CM_ SG_ 1668 RoofFault "Status: from matrix, not verified on car.";
+VAL_ 1668 RoofFault 0 "no" 1 "yes" ;
+CM_ SG_ 1668 WindowCommand "Status: verified on car.";
+VAL_ 1668 WindowCommand 0 "none" 1 "reserved" 2 "all down" 3 "all up" ;
+CM_ SG_ 1668 RoofConditionsMissing "Status: from matrix, not verified on car.";
+VAL_ 1668 RoofConditionsMissing 0 "no" 1 "yes" ;
+CM_ SG_ 1813 OdometerBackup "Status: verified on car.";
+CM_ SG_ 1813 MilState "Status: verified on car.";
+VAL_ 1813 MilState 0 "off" 1 "on" 2 "blinking" 3 "lamp test" ;
+CM_ SG_ 1813 OilLevel "Status: verified on car.";
+VAL_ 1813 OilLevel 0 "warning" 15 "not available" ;
+CM_ SG_ 1813 FuelLevelBackup "Status: from matrix, not verified on car.";
+CM_ SG_ 1813 ServiceDistance "Status: assumption.";

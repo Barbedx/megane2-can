@@ -1,0 +1,64 @@
+name: Новий сигнал або помилка / New signal or mistake
+description: Для тих, хто не користується git. No git needed.
+title: "[0x___] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Не пишіть VIN, пробіг, номер машини, місця й дати поїздок.
+        Do not post VIN, mileage, number plate, places or dates of trips.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Що це / What is it
+      options:
+        - Новий сигнал / New signal
+        - Помилка в таблиці / Mistake in the table
+        - На моїй машині теж працює / Works on my car too
+    validations:
+      required: true
+  - type: input
+    id: can_id
+    attributes:
+      label: CAN ID
+      placeholder: "0x60D"
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Байт і біти / Byte and bits
+      description: Байти рахуємо з 0. Не знаєте маску, опишіть словами. / Bytes from 0. No mask? Describe it.
+      placeholder: "data[0], 0x08"
+  - type: textarea
+    id: meaning
+    attributes:
+      label: Що означає, формула / Meaning and formula
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: Доказ, уривок логу / Proof, log excerpt
+      description: Що робили і як змінився кадр. У 0x5C5 і 0x715 замініть пробіг нулями. / What you did and how the frame changed. Zero the mileage in 0x5C5 and 0x715.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: car
+    attributes:
+      label: Машина / Car
+      placeholder: "Ph2, sedan, 2007, 1.5 dCi, manual"
+    validations:
+      required: true
+  - type: input
+    id: nick
+    attributes:
+      label: Як вас підписати, за бажанням / Credit name, optional
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Ліцензія / Licence
+      options:
+        - label: Згоден викласти це за CC BY 4.0 / I agree to publish this under CC BY 4.0
+          required: true
