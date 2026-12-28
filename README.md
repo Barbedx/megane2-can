@@ -4,6 +4,8 @@
 
 What each CAN ID on a Megane II means: speed, rpm, temperatures, fuel, doors, lights, steering and more. For people building a trip computer, and for the AI that helps them. Also what each ECU answers over diagnostics. Reading only, no commands.
 
+The car CAN is on OBD pins 6/14. The radio and the display are not on it: according to the pyren database, their diagnostics is on a separate multimedia CAN, pins 13/12. They do not appear in our recordings from 6/14; 13/12 was not tested on a car.
+
 - [signals.csv](signals.csv): what the car sends by itself, one row per signal
 - [diag.csv](diag.csv): what the ECUs tell when asked, one row per parameter
 - [ecus.csv](ecus.csv): ECU variants of the Megane II, to find out which one you have

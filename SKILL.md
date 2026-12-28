@@ -17,6 +17,8 @@ Three tables next to this file. Search them, do not load `diag.csv` whole: it ha
 
 500 kbit/s, 11-bit IDs, OBD connector pins 6 (CAN-H) and 14 (CAN-L). When the car sleeps there are no frames.
 
+The radio and the display are not on this bus. According to the pyren database for the X84 platform, their diagnostics (`0x712`/`0x732`, `0x714`/`0x734`) is on a separate multimedia CAN, OBD pins 13 (CAN-H) and 12 (CAN-L). They do not appear in the recordings from pins 6/14; pins 13/12 were not tested on a car.
+
 ## Reading a row of signals.csv
 
 - `byte`: first byte, counted from 0. `length`: how many bytes, most significant first.
