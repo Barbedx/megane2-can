@@ -17,7 +17,7 @@ Three tables next to this file. Search them, do not load `diag.csv` whole: it ha
 
 500 kbit/s, 11-bit IDs, OBD connector pins 6 (CAN-H) and 14 (CAN-L). When the car sleeps there are no frames.
 
-The radio and the display are not on this bus. According to the pyren database for the X84 platform, their diagnostics (`0x712`/`0x732`, `0x714`/`0x734`) is on a separate multimedia CAN, OBD pins 13 (CAN-H) and 12 (CAN-L). They do not appear in the recordings from pins 6/14; pins 13/12 were not tested on a car.
+In the Megane II the multimedia CAN (radio, display) is not wired to the OBD connector: pins 6/14 carry only the car CAN, and the multimedia one can be reached only at the radio. Source: the owner of the tested car. pyren lists pins 13/12 for it; that does not apply to the Megane II.
 
 ## Reading a row of signals.csv
 
