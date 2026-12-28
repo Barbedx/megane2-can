@@ -16,7 +16,7 @@ What each CAN ID on a Megane II means: speed, rpm, temperatures, fuel, doors, li
 
 ## How far to trust it
 
-The `status` column says it: `verified` was checked on one car (coupe-cabriolet, phase 1, petrol, manual), `matrix` comes from Renault's list of frames and was not checked.
+The `status` column says it: `verified` was checked on one car (coupe-cabriolet, phase 1, petrol, manual), `seen` changes in that car's recordings but its meaning was not checked, `matrix` comes from Renault's list of frames only.
 
 ## Suggest a row
 

@@ -25,8 +25,9 @@ Frame `08 24 18 00 23 78 0F 00`: byte 4 = 0x23 = 35, 35 - 40 = **-5 °C**.
 
 ## Status
 
-- `verified`: checked on a real car. One car: coupe-cabriolet, phase 1, petrol, manual gearbox.
-- `matrix`: from Renault's own list of frames, not checked on the car.
+- `verified`: checked on a real car or against its recordings. One car: coupe-cabriolet, phase 1, petrol, manual gearbox.
+- `seen`: the field changes in that car's recordings and looks plausible, but its meaning was not checked.
+- `matrix`: from Renault's own list of frames, not confirmed on the car: the frame is absent there or the field never changed.
 - `reported`: sent in by someone, not checked.
 
 Always tell the user the status if it is not `verified`.

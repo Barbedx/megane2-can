@@ -17,15 +17,15 @@ id,frame,sender,period_ms,signal,byte,length,mask,scale,offset,unit,values,statu
 0x075,BrakeFilling,UCH (body control module),,BrakeFillingByte2,1,1,0xFF,1,0,,,matrix,"Workshop filling sequence, contents not described."
 0x0C2,SteeringAngle,steering angle sensor,10,SteeringAngle,0,2,0xFFFF,0.1,-3276.7,°,65535=no data,verified,Positive = right. Zero is 0x7FFF.
 0x0C2,SteeringAngle,steering angle sensor,10,SteeringRate,2,2,0xFFFF,0.1,-3276.7,°/s,65535=no data,verified,Positive = right.
-0x0C2,SteeringAngle,steering angle sensor,10,SteeringSensorReset,4,1,0x80,1,0,,0=no; 1=just restarted,matrix,
-0x0C2,SteeringAngle,steering angle sensor,10,SteeringSensorStatus,4,1,0x70,1,0,,"0=not calibrated, not indexed; 1=not calibrated, indexed; 2=fault; 4=calibrated, not initialised; 5=ok",matrix,
+0x0C2,SteeringAngle,steering angle sensor,10,SteeringSensorReset,4,1,0x80,1,0,,0=no; 1=just restarted,verified,Set for a moment at every engine start.
+0x0C2,SteeringAngle,steering angle sensor,10,SteeringSensorStatus,4,1,0x70,1,0,,"0=not calibrated, not indexed; 1=not calibrated, indexed; 2=fault; 4=calibrated, not initialised; 5=ok",seen,
 0x0C2,SteeringAngle,steering angle sensor,10,SteeringCounter,4,1,0x0F,1,0,,,verified,0-15.
-0x0C2,SteeringAngle,steering angle sensor,10,SteeringChecksum,5,1,0xFF,1,0,,,matrix,
-0x161,EcmToGearbox,ECM (engine),10,TorqueWithoutGearbox,0,1,0xFF,0.5,-25,%,,matrix,Engine torque before the gearbox request.
-0x161,EcmToGearbox,ECM (engine),10,TorqueMin,1,1,0xFF,0.5,-25,%,,matrix,Lowest torque available now.
-0x161,EcmToGearbox,ECM (engine),10,TorqueMax,2,1,0xFF,0.5,-25,%,,matrix,Highest torque available now.
+0x0C2,SteeringAngle,steering angle sensor,10,SteeringChecksum,5,1,0xFF,1,0,,,verified,All 6 bytes add up to 0xFF.
+0x161,EcmToGearbox,ECM (engine),10,TorqueWithoutGearbox,0,1,0xFF,0.5,-25,%,,verified,Engine torque before the gearbox request. Always between TorqueMin and TorqueMax.
+0x161,EcmToGearbox,ECM (engine),10,TorqueMin,1,1,0xFF,0.5,-25,%,,verified,Lowest torque available now. TorqueWithoutGearbox never goes below it.
+0x161,EcmToGearbox,ECM (engine),10,TorqueMax,2,1,0xFF,0.5,-25,%,,verified,Highest torque available now. TorqueWithoutGearbox never goes above it.
 0x161,EcmToGearbox,ECM (engine),10,CruiseActivity,3,1,0xC0,1,0,,0=inactive; 1=pedal override; 2=regulating or limiting,matrix,
-0x161,EcmToGearbox,ECM (engine),10,AcceleratorPedalFiltered,4,1,0xFF,1,0,,,matrix,"Pedal after ECM processing, scale unknown. Use AcceleratorPedal."
+0x161,EcmToGearbox,ECM (engine),10,AcceleratorPedalFiltered,4,1,0xFF,1,0,,,verified,"Pedal after ECM processing, scale unknown. Use AcceleratorPedal. Follows AcceleratorPedal."
 0x175,GearboxTorque,automatic gearbox,,GearboxTorqueRequestFast,0,1,0xFF,0.5,-25,%,,matrix,Automatic gearbox only.
 0x175,GearboxTorque,automatic gearbox,,GearboxTorqueRequestSlow,1,1,0xFF,0.5,-25,%,,matrix,Automatic gearbox only.
 0x175,GearboxTorque,automatic gearbox,,GearboxTorqueLoss,2,1,0xFF,0.5,0,N·m,,matrix,Torque the gearbox takes from the engine.
@@ -44,43 +44,43 @@ id,frame,sender,period_ms,signal,byte,length,mask,scale,offset,unit,values,statu
 0x175,GearboxTorque,automatic gearbox,,SelectorParkAllowed,7,1,0x10,1,0,,0=no; 1=yes,matrix,Shift-by-wire selector.
 0x175,GearboxTorque,automatic gearbox,,GearSelectorPosition,7,1,0x0F,1,0,,0=P; 1=R; 2=N; 3=D; 4=4; 5=3; 6=2; 7=1; 8=between P/R or N/R; 9=between N/D; 10=intermediate; 11=manual mode; 12=6; 13=7; 14=5; 15=not available,matrix,Automatic gearbox only.
 0x181,EcmFast,ECM (engine),10,EngineSpeed,0,2,0xFFFF,0.125,0,rpm,,verified,
-0x181,EcmFast,ECM (engine),10,EngineTorque,2,1,0xFF,0.5,-25,%,,matrix,Percent of what is not stated.
+0x181,EcmFast,ECM (engine),10,EngineTorque,2,1,0xFF,0.5,-25,%,,verified,Percent of what is not stated. Follows the pedal and the fuel flow.
 0x181,EcmFast,ECM (engine),10,AcceleratorPedal,3,1,0xFF,1,0,,,verified,"Raw number, no known scale. On our car 16 = released, 252 = highest seen. Percent = (raw - released) / (highest - released) * 100."
-0x181,EcmFast,ECM (engine),10,TorqueAnticipated,4,1,0xFF,0.5,-25,%,,matrix,
+0x181,EcmFast,ECM (engine),10,TorqueAnticipated,4,1,0xFF,0.5,-25,%,,seen,
 0x181,EcmFast,ECM (engine),10,TorqueRequestResult,5,1,0xC0,1,0,,0=normal; 1=not exact; 2=temporarily impossible; 3=impossible,matrix,
 0x181,EcmFast,ECM (engine),10,TractionTorqueAck,5,1,0x20,1,0,,0=dialogue not correct; 1=dialogue correct,matrix,ECM answer to the ABS/ESP torque request.
 0x181,EcmFast,ECM (engine),10,ClutchPedal,5,1,0x18,1,0,,0=no; 1=yes; 2=reserved; 3=invalid,verified,
 0x181,EcmFast,ECM (engine),10,GearboxTorqueAck,5,1,0x04,1,0,,0=dialogue not correct; 1=dialogue correct,matrix,ECM answer to the gearbox torque request.
 0x181,EcmFast,ECM (engine),10,BrakePedal,5,1,0x03,1,0,,0=no; 1=yes; 2=reserved; 3=invalid,verified,
-0x181,EcmFast,ECM (engine),10,TorqueResisting,6,1,0xFF,0.5,-25,%,,matrix,
-0x181,EcmFast,ECM (engine),10,CanFaultMemoryAllowed,7,1,0x02,1,0,,0=no; 1=yes,matrix,Units may store CAN faults.
-0x1F9,EcmSystem,ECM (engine),10,EngineFanRequest,0,1,0xC0,1,0,,0=off; 1=low; 2=medium; 3=high,matrix,
+0x181,EcmFast,ECM (engine),10,TorqueResisting,6,1,0xFF,0.5,-25,%,,seen,
+0x181,EcmFast,ECM (engine),10,CanFaultMemoryAllowed,7,1,0x02,1,0,,0=no; 1=yes,seen,Units may store CAN faults.
+0x1F9,EcmSystem,ECM (engine),10,EngineFanRequest,0,1,0xC0,1,0,,0=off; 1=low; 2=medium; 3=high,verified,Mostly at 93 °C coolant and above.
 0x1F9,EcmSystem,ECM (engine),10,EngineState,0,1,0x30,1,0,,0=stopped; 1=stalled or stopping; 2=running; 3=cranking,verified,Cranking is only the value 3: the value 1 also appears for a moment when the engine is switched off.
 0x1F9,EcmSystem,ECM (engine),10,AcCompressorCommand,0,1,0x08,1,0,,0=no; 1=yes,verified,ECM allows the compressor.
 0x1F9,EcmSystem,ECM (engine),10,RearDefrostRequestEcm,0,1,0x04,1,0,,0=no; 1=yes,matrix,
-0x1F9,EcmSystem,ECM (engine),10,LoadShedding,0,1,0x03,1,0,,0=none; 1=no changes allowed; 2=cut loads; 3=invalid,matrix,Limit on heavy electrical loads.
-0x1F9,EcmSystem,ECM (engine),10,MaxPowerAllowed,1,1,0x1F,100,0,W,,matrix,Power that may be drawn from the engine.
+0x1F9,EcmSystem,ECM (engine),10,LoadShedding,0,1,0x03,1,0,,0=none; 1=no changes allowed; 2=cut loads; 3=invalid,seen,Limit on heavy electrical loads.
+0x1F9,EcmSystem,ECM (engine),10,MaxPowerAllowed,1,1,0x1F,100,0,W,,seen,Power that may be drawn from the engine.
 0x1F9,EcmSystem,ECM (engine),10,EngineSpeedCopy,2,2,0xFFFF,0.125,0,rpm,,verified,
-0x215,UpcFast,UPC (underbonnet fuse box),20,AlternatorLoad,0,1,0xFF,0.390625,0,%,,matrix,"0xFF occurs both with the engine stopped and while driving, so it means ""no data"" rather than 100 %."
+0x215,UpcFast,UPC (underbonnet fuse box),20,AlternatorLoad,0,1,0xFF,0.390625,0,%,,seen,"0xFF occurs both with the engine stopped and while driving, so it means ""no data"" rather than 100 %."
 0x215,UpcFast,UPC (underbonnet fuse box),20,ReverseGearUpc,1,1,0xC0,1,0,,0=no; 1=yes; 2=reserved; 3=invalid,verified,
 0x215,UpcFast,UPC (underbonnet fuse box),20,NeutralGear,1,1,0x30,1,0,,0=no; 1=yes; 2=not fitted; 3=invalid,verified,
-0x215,UpcFast,UPC (underbonnet fuse box),20,EngineFanState,1,1,0x0C,1,0,,0=off; 1=low; 2=medium; 3=high,matrix,
-0x215,UpcFast,UPC (underbonnet fuse box),20,StarterStateCopy,1,1,0x03,1,0,,0=off; 1=short rest; 2=long rest; 3=cranking,matrix,
-0x215,UpcFast,UPC (underbonnet fuse box),20,AlternatorRotorCurrent,2,1,0xFF,0.0472,0,A,,matrix,0xFF with the engine stopped is not a current.
+0x215,UpcFast,UPC (underbonnet fuse box),20,EngineFanState,1,1,0x0C,1,0,,0=off; 1=low; 2=medium; 3=high,verified,Matches EngineFanRequest.
+0x215,UpcFast,UPC (underbonnet fuse box),20,StarterStateCopy,1,1,0x03,1,0,,0=off; 1=short rest; 2=long rest; 3=cranking,verified,Matches StarterState.
+0x215,UpcFast,UPC (underbonnet fuse box),20,AlternatorRotorCurrent,2,1,0xFF,0.0472,0,A,,seen,0xFF with the engine stopped is not a current.
 0x215,UpcFast,UPC (underbonnet fuse box),20,AlternatorType,3,1,0x0F,1,0,,0=invalid; 1=type 1; 2=TG10; 3=SG12; 4=LIE150; 5=SG15L; 15=special,matrix,
-0x244,EspControl,ABS/ESP,20,TractionTorqueRequestSlow,0,1,0xFF,0.5,-25,%,,matrix,
-0x244,EspControl,ABS/ESP,20,TractionTorqueRequestFast,1,1,0xFF,0.5,-25,%,,matrix,
-0x244,EspControl,ABS/ESP,20,EngineBrakingTorqueRequest,2,1,0xFF,0.5,-25,%,,matrix,
-0x244,EspControl,ABS/ESP,20,TorqueControlType,3,1,0xE0,1,0,,0=none; 5=traction control; 6=engine braking control,matrix,
+0x244,EspControl,ABS/ESP,20,TractionTorqueRequestSlow,0,1,0xFF,0.5,-25,%,,seen,
+0x244,EspControl,ABS/ESP,20,TractionTorqueRequestFast,1,1,0xFF,0.5,-25,%,,seen,
+0x244,EspControl,ABS/ESP,20,EngineBrakingTorqueRequest,2,1,0xFF,0.5,-25,%,,seen,
+0x244,EspControl,ABS/ESP,20,TorqueControlType,3,1,0xE0,1,0,,0=none; 5=traction control; 6=engine braking control,verified,5 together with TractionControlActive.
 0x244,EspControl,ABS/ESP,20,GearShiftAllowed,3,1,0x18,1,0,,0=none; 1=down; 2=up; 3=both,matrix,
 0x244,EspControl,ABS/ESP,20,GearUpRequest,3,1,0x04,1,0,,0=no; 1=yes,matrix,
 0x244,EspControl,ABS/ESP,20,EspFault,3,1,0x02,1,0,,0=no; 1=yes,matrix,
 0x244,EspControl,ABS/ESP,20,EspDisabled,3,1,0x01,1,0,,0=no; 1=yes,matrix,
-0x244,EspControl,ABS/ESP,20,EspFrameCounter,4,1,0xFF,1,0,,,matrix,
-0x244,EspControl,ABS/ESP,20,TractionControlActive,5,1,0x80,1,0,,0=no; 1=yes,matrix,
-0x244,EspControl,ABS/ESP,20,EspActive,5,1,0x40,1,0,,0=no; 1=yes,matrix,
+0x244,EspControl,ABS/ESP,20,EspFrameCounter,4,1,0xFF,1,0,,,seen,
+0x244,EspControl,ABS/ESP,20,TractionControlActive,5,1,0x80,1,0,,0=no; 1=yes,verified,Front wheels were spinning faster than the rear ones.
+0x244,EspControl,ABS/ESP,20,EspActive,5,1,0x40,1,0,,0=no; 1=yes,seen,
 0x244,EspControl,ABS/ESP,20,EngineBrakingControlActive,5,1,0x20,1,0,,0=no; 1=yes,matrix,
-0x244,EspControl,ABS/ESP,20,EngineBrakingControlDisabled,5,1,0x10,1,0,,0=no; 1=yes,matrix,
+0x244,EspControl,ABS/ESP,20,EngineBrakingControlDisabled,5,1,0x10,1,0,,0=no; 1=yes,seen,
 0x244,EspControl,ABS/ESP,20,TractionControlFault,5,1,0x08,1,0,,0=no; 1=yes,matrix,
 0x244,EspControl,ABS/ESP,20,ShiftMapRequest,5,1,0x06,1,0,,"0=none; 1=traction map, warm; 2=traction map, cold",matrix,
 0x244,EspControl,ABS/ESP,20,TcpStopRequest,5,1,0x01,1,0,,0=no; 1=yes,matrix,The matrix does not explain TCP.
@@ -89,31 +89,31 @@ id,frame,sender,period_ms,signal,byte,length,mask,scale,offset,unit,values,statu
 0x284,WheelsFront,ABS/ESP,20,WheelSpeedFL,2,2,0xFFFF,0.0417,0,rpm,,verified,On our car 1 count ≈ 0.0049 km/h; it depends on the tyre size.
 0x284,WheelsFront,ABS/ESP,20,VehicleSpeedCopy,4,2,0xFFFF,0.01,0,km/h,,verified,Twice as frequent as 0x354.
 0x284,WheelsFront,ABS/ESP,20,FrontWheelsCounter,6,1,0xFF,1,0,,,verified,0-255.
-0x284,WheelsFront,ABS/ESP,20,FrontWheelsChecksum,7,1,0xFF,1,0,,,matrix,
+0x284,WheelsFront,ABS/ESP,20,FrontWheelsChecksum,7,1,0xFF,1,0,,,seen,
 0x285,WheelsRear,ABS/ESP,20,WheelSpeedRR,0,2,0xFFFF,0.0417,0,rpm,,verified,On our car 1 count ≈ 0.0049 km/h; it depends on the tyre size.
 0x285,WheelsRear,ABS/ESP,20,WheelSpeedRL,2,2,0xFFFF,0.0417,0,rpm,,verified,On our car 1 count ≈ 0.0049 km/h; it depends on the tyre size.
 0x285,WheelsRear,ABS/ESP,20,VehicleSpeedInt,4,1,0xFF,1,0,km/h,,verified,
 0x285,WheelsRear,ABS/ESP,20,RearWheelsCounter,6,1,0xFF,1,0,,,verified,0-255.
-0x285,WheelsRear,ABS/ESP,20,RearWheelsChecksum,7,1,0xFF,1,0,,,matrix,
+0x285,WheelsRear,ABS/ESP,20,RearWheelsChecksum,7,1,0xFF,1,0,,,seen,
 0x2A0,VehicleDynamics,ABS/ESP,20,AccelLongitudinal,0,1,0xFF,0.05,-10,m/s²,,verified,Positive = speeding up.
 0x2A0,VehicleDynamics,ABS/ESP,20,AccelLateral,1,2,0xFFFF,0.004,-131.068,g,,verified,Positive = turning left.
 0x2A0,VehicleDynamics,ABS/ESP,20,YawRate,3,2,0xFFFF,0.2,-6553.4,°/s,,verified,"Positive = left, opposite to SteeringAngle."
 0x354,AbsGeneral,ABS/ESP,40,VehicleSpeed,0,2,0xFFFF,0.01,0,km/h,,verified,
 0x354,AbsGeneral,ABS/ESP,40,DistanceCounter,2,2,0xFFFF,0.1,0,m,,verified,Wraps every 6553.6 m: take the difference modulo 65536.
-0x354,AbsGeneral,ABS/ESP,40,EspLampState,4,1,0xE0,1,0,,0=ok or not fitted; 1=fault; 2=disabled; 3=not programmed; 4=active; 5=active with fault; 7=calibration,matrix,
+0x354,AbsGeneral,ABS/ESP,40,EspLampState,4,1,0xE0,1,0,,0=ok or not fitted; 1=fault; 2=disabled; 3=not programmed; 4=active; 5=active with fault; 7=calibration,seen,
 0x354,AbsGeneral,ABS/ESP,40,AbsLampState,4,1,0x18,1,0,,0=ok or not fitted; 1=fault; 2=not programmed; 3=calibration,matrix,
 0x354,AbsGeneral,ABS/ESP,40,EbdLampState,4,1,0x06,1,0,,0=ok or not fitted; 1=fault; 3=calibration,matrix,Brake force distribution.
-0x354,AbsGeneral,ABS/ESP,40,AbsReset,4,1,0x01,1,0,,0=no; 1=just restarted,matrix,
+0x354,AbsGeneral,ABS/ESP,40,AbsReset,4,1,0x01,1,0,,0=no; 1=just restarted,verified,Set for a moment at every engine start.
 0x354,AbsGeneral,ABS/ESP,40,EbdActive,5,1,0x80,1,0,,0=no; 1=yes,matrix,Brake force distribution.
 0x354,AbsGeneral,ABS/ESP,40,VsuLampState,5,1,0x60,1,0,,0=ok or not fitted; 1=fault; 2=not programmed,matrix,VSU is an alternative to the ABS/ESP unit.
 0x354,AbsGeneral,ABS/ESP,40,AbsFault,6,1,0x80,1,0,,0=no; 1=yes,matrix,
-0x354,AbsGeneral,ABS/ESP,40,AbsActive,6,1,0x40,1,0,,0=no; 1=yes,matrix,
+0x354,AbsGeneral,ABS/ESP,40,AbsActive,6,1,0x40,1,0,,0=no; 1=yes,seen,
 0x354,AbsGeneral,ABS/ESP,40,BrakePedalAbs,6,1,0x30,1,0,,0=no; 1=yes; 2=reserved; 3=invalid,verified,
 0x354,AbsGeneral,ABS/ESP,40,AbsHazardLightsRequest,6,1,0x0C,1,0,,1=no; 2=yes,matrix,
 0x354,AbsGeneral,ABS/ESP,40,BrakeFillingState,6,1,0x03,1,0,,0=waiting; 1=running; 2=done; 3=may have failed,matrix,Workshop filling sequence.
 0x354,AbsGeneral,ABS/ESP,40,WheelLockDetected,7,1,0x80,1,0,,"0=no, or ABS/ESP fitted; 1=yes",matrix,
 0x354,AbsGeneral,ABS/ESP,40,VsuFitted,7,1,0x01,1,0,,0=ABS or ESP unit; 1=VSU unit,matrix,
-0x35D,UchSystem,UCH (body control module),100,FastIdleRequest,0,1,0x20,1,0,,0=no; 1=yes,matrix,
+0x35D,UchSystem,UCH (body control module),100,FastIdleRequest,0,1,0x20,1,0,,0=no; 1=yes,seen,
 0x35D,UchSystem,UCH (body control module),100,AlsActive,0,1,0x10,1,0,,0=no; 1=yes,matrix,The matrix does not explain ALS.
 0x35D,UchSystem,UCH (body control module),100,AlsFault,0,1,0x08,1,0,,0=no; 1=yes,matrix,The matrix does not explain ALS.
 0x35D,UchSystem,UCH (body control module),100,RearDefrostRequest,0,1,0x06,1,0,,0=no; 1=reserved; 2=by ECM; 3=by driver,verified,
@@ -122,26 +122,26 @@ id,frame,sender,period_ms,signal,byte,length,mask,scale,offset,unit,values,statu
 0x35D,UchSystem,UCH (body control module),100,WiperRequest,2,1,0xE0,1,0,,0=off; 1=forced stop; 2=one slow wipe; 3=one fast wipe; 4=invalid; 6=slow; 7=fast,verified,"This is what the motor does, not the stalk position: in intermittent mode 6 appears only for the duration of a wipe."
 0x35D,UchSystem,UCH (body control module),100,HeadlampWasherRequest,2,1,0x01,1,0,,0=no; 1=yes,matrix,
 0x35D,UchSystem,UCH (body control module),100,HeadlampWasherSelect,3,1,0x80,1,0,,0=left or high pressure; 1=right,matrix,
-0x35D,UchSystem,UCH (body control module),100,HeaterPower,3,1,0x1F,100,0,W,31=no data,matrix,Electric cabin heater (PTC).
+0x35D,UchSystem,UCH (body control module),100,HeaterPower,3,1,0x1F,100,0,W,31=no data,seen,Electric cabin heater (PTC).
 0x35D,UchSystem,UCH (body control module),100,GearboxPowerHoldRequest,4,1,0x80,1,0,,0=no; 1=yes,matrix,
 0x35D,UchSystem,UCH (body control module),100,VehicleRolling,4,1,0x40,1,0,,0=no; 1=yes,verified,Still 0 when creeping. Use VehicleSpeed to tell standing from moving.
 0x35D,UchSystem,UCH (body control module),100,BrakePedalUch,4,1,0x30,1,0,,0=no; 1=yes; 2=reserved; 3=invalid,verified,
-0x35D,UchSystem,UCH (body control module),100,ClutchPedalFullyPressed,4,1,0x0C,1,0,,0=no; 1=yes; 2=not fitted; 3=invalid,matrix,
+0x35D,UchSystem,UCH (body control module),100,ClutchPedalFullyPressed,4,1,0x0C,1,0,,0=no; 1=yes; 2=not fitted; 3=invalid,verified,Only while ClutchPedal is 1.
 0x35D,UchSystem,UCH (body control module),100,TunnelDetected,4,1,0x03,1,0,,0=no; 1=yes; 3=invalid,matrix,
-0x35D,UchSystem,UCH (body control module),100,SunLight,5,1,0xFF,1000,0,lx,,matrix,"Sun load, sent by the UCH."
-0x35D,UchSystem,UCH (body control module),100,AcCompressorOnCopy,6,1,0x20,1,0,,0=no; 1=yes,matrix,
+0x35D,UchSystem,UCH (body control module),100,SunLight,5,1,0xFF,1000,0,lx,,verified,"Sun load, sent by the UCH. 0 at night, 25-74 in daylight, moves with the climate unit's sun sensor. The lux scale is not proven."
+0x35D,UchSystem,UCH (body control module),100,AcCompressorOnCopy,6,1,0x20,1,0,,0=no; 1=yes,verified,Matches AcCompressorOn.
 0x35D,UchSystem,UCH (body control module),100,RoofStateCopy,6,1,0x18,1,0,,0=closed; 1=not closed; 2=not fitted; 3=invalid,verified,
 0x35D,UchSystem,UCH (body control module),100,StartButton,6,1,0x04,1,0,,0=no; 1=yes,verified,Button state only.
 0x35D,UchSystem,UCH (body control module),100,KeyType,6,1,0x02,1,0,,0=card (keyless); 1=key,matrix,
 0x35D,UchSystem,UCH (body control module),100,CanFaultMemoryAllowedUch,6,1,0x01,1,0,,0=no; 1=yes,matrix,Units may store CAN faults.
-0x374,Climate,climate control,50,BlownAirSetpoint,0,1,0xFF,1,-40,°C,255=no data,matrix,"Target for the air from the vents, not the temperature the driver set."
-0x374,Climate,climate control,50,ClimateReset,1,1,0x80,1,0,,0=no; 1=just restarted,matrix,
+0x374,Climate,climate control,50,BlownAirSetpoint,0,1,0xFF,1,-40,°C,255=no data,seen,"Target for the air from the vents, not the temperature the driver set."
+0x374,Climate,climate control,50,ClimateReset,1,1,0x80,1,0,,0=no; 1=just restarted,verified,Set for a moment at engine start.
 0x374,Climate,climate control,50,CabinFanState,1,1,0x60,1,0,,0=off; 1=on; 2=invalid; 3=invalid,verified,
 0x374,Climate,climate control,50,AcSelected,1,1,0x10,1,0,,0=no; 1=yes,verified,
 0x374,Climate,climate control,50,RearDefrostButton,1,1,0x08,1,0,,,matrix,Each change of the bit = one press.
-0x374,Climate,climate control,50,RearDefrostAutoRequest,1,1,0x04,1,0,,0=no; 1=yes,matrix,
+0x374,Climate,climate control,50,RearDefrostAutoRequest,1,1,0x04,1,0,,0=no; 1=yes,verified,"One event, together with RearDefrostOn."
 0x374,Climate,climate control,50,RearDefrostButtonInvalid,1,1,0x02,1,0,,0=valid; 1=invalid,matrix,
-0x374,Climate,climate control,50,EvaporatorTemp,2,1,0xFF,0.5,-40,°C,255=no data,matrix,
+0x374,Climate,climate control,50,EvaporatorTemp,2,1,0xFF,0.5,-40,°C,255=no data,verified,Same raw value as the climate unit reports over diagnostics.
 0x531,GasGeneral,LPG/CNG module,,FuelSystemType,0,1,0x80,1,0,,0=dual fuel; 1=single fuel,matrix,LPG/CNG cars only.
 0x531,GasGeneral,LPG/CNG module,,GasSelectedByDriver,0,1,0x40,1,0,,0=petrol; 1=gas,matrix,LPG/CNG cars only.
 0x531,GasGeneral,LPG/CNG module,,GasSystemFault,0,1,0x20,1,0,,0=no; 1=yes,matrix,LPG/CNG cars only.
@@ -158,9 +158,9 @@ id,frame,sender,period_ms,signal,byte,length,mask,scale,offset,unit,values,statu
 0x531,GasGeneral,LPG/CNG module,,GasMinorFault,7,1,0x02,1,0,,0=no; 1=yes,matrix,LPG/CNG cars only.
 0x531,GasGeneral,LPG/CNG module,,GasMajorFault,7,1,0x01,1,0,,0=no; 1=yes,matrix,LPG/CNG cars only.
 0x551,EcmGeneral,ECM (engine),100,CoolantTemp,0,1,0xFF,1,-40,°C,255=no data,verified,
-0x551,EcmGeneral,ECM (engine),100,FuelUsedCounter,1,1,0xFF,80,0,mm³,,matrix,"Wraps every 256: take the difference modulo 256. 12,500 counts = 1 l."
+0x551,EcmGeneral,ECM (engine),100,FuelUsedCounter,1,1,0xFF,80,0,mm³,,verified,"Wraps every 256: take the difference modulo 256. 12,500 counts = 1 l. Rises with engine load, about 1.2 l/h at idle. Scale not checked against a refuel."
 0x551,EcmGeneral,ECM (engine),100,IdleSpeedSetpoint,2,1,0xFF,8,0,rpm,,verified,
-0x551,EcmGeneral,ECM (engine),100,CanFaultMemoryAllowedCopy,3,1,0x80,1,0,,0=no; 1=yes,matrix,Units may store CAN faults.
+0x551,EcmGeneral,ECM (engine),100,CanFaultMemoryAllowedCopy,3,1,0x80,1,0,,0=no; 1=yes,seen,Units may store CAN faults.
 0x551,EcmGeneral,ECM (engine),100,MilRequest,3,1,0x60,1,0,,0=off; 1=on; 2=blinking; 3=lamp test,verified,What the ECM asks for.
 0x551,EcmGeneral,ECM (engine),100,CoolantOverheat,3,1,0x10,1,0,,0=no; 1=yes,matrix,
 0x551,EcmGeneral,ECM (engine),100,GlowPlugLamp,3,1,0x08,1,0,,0=off; 1=on,matrix,Diesel.
@@ -170,7 +170,7 @@ id,frame,sender,period_ms,signal,byte,length,mask,scale,offset,unit,values,statu
 0x551,EcmGeneral,ECM (engine),100,CruiseSetSpeed,4,1,0xFF,1,0,km/h,254=no data,matrix,Cruise control or limiter.
 0x551,EcmGeneral,ECM (engine),100,CruiseSetSpeedBlink,5,1,0x80,1,0,,0=steady; 1=blinking,matrix,
 0x551,EcmGeneral,ECM (engine),100,CruiseState,5,1,0x70,1,0,,0=off; 1=limiter active; 2=limiter waiting; 3=limiter fault; 4=cruise active; 5=cruise waiting; 6=cruise fault; 7=not fitted,matrix,
-0x551,EcmGeneral,ECM (engine),100,OverspeedCutLevel,5,1,0x08,1,0,,0=low; 1=high,matrix,
+0x551,EcmGeneral,ECM (engine),100,OverspeedCutLevel,5,1,0x08,1,0,,0=low; 1=high,seen,
 0x551,EcmGeneral,ECM (engine),100,FuelCounterType,5,1,0x04,1,0,,0=petrol; 1=LPG,matrix,
 0x551,EcmGeneral,ECM (engine),100,EngineStateCopy,5,1,0x03,1,0,,0=stopped; 1=stalled or stopping; 2=running; 3=cranking,verified,
 0x551,EcmGeneral,ECM (engine),100,AcCutRequest,6,1,0x80,1,0,,0=no; 1=yes,matrix,
@@ -192,7 +192,7 @@ id,frame,sender,period_ms,signal,byte,length,mask,scale,offset,unit,values,statu
 0x565,GearboxGeneral,automatic gearbox,,SportProgramSelected,3,1,0x20,1,0,,0=no; 1=yes,matrix,
 0x565,GearboxGeneral,automatic gearbox,,GearDisplayBlink,3,1,0x10,1,0,,0=no; 1=yes,matrix,
 0x565,GearboxGeneral,automatic gearbox,,ShiftByWirePosition,3,1,0x0F,1,0,,0=P; 1=R; 2=N; 3=D; 10=intermediate; 15=not available or cable selector,matrix,
-0x5C5,ClusterGeneral,instrument cluster,100,ClusterSleepReady,0,1,0xC0,1,0,,1=not ready; 2=ready,matrix,
+0x5C5,ClusterGeneral,instrument cluster,100,ClusterSleepReady,0,1,0xC0,1,0,,1=not ready; 2=ready,verified,Changes after the ignition goes off.
 0x5C5,ClusterGeneral,instrument cluster,100,LowFuel,0,1,0x20,1,0,,0=no; 1=yes,verified,
 0x5C5,ClusterGeneral,instrument cluster,100,ClusterReset,0,1,0x10,1,0,,0=no; 1=just restarted,matrix,
 0x5C5,ClusterGeneral,instrument cluster,100,BrakeCircuitFault,0,1,0x08,1,0,,0=no; 1=yes,matrix,
@@ -200,18 +200,18 @@ id,frame,sender,period_ms,signal,byte,length,mask,scale,offset,unit,values,statu
 0x5C5,ClusterGeneral,instrument cluster,100,FuelGaugeDiag,0,1,0x03,1,0,,0=ok; 1=open circuit; 2=short circuit,matrix,
 0x5C5,ClusterGeneral,instrument cluster,100,Odometer,1,3,0xFFFFFF,1,0,km,,verified,
 0x5C5,ClusterGeneral,instrument cluster,100,LowGas,4,1,0x20,1,0,,0=no; 1=yes,matrix,LPG/CNG cars only.
-0x5C5,ClusterGeneral,instrument cluster,100,AirbagLamp,4,1,0x10,1,0,,0=off; 1=on or blinking,matrix,
+0x5C5,ClusterGeneral,instrument cluster,100,AirbagLamp,4,1,0x10,1,0,,0=off; 1=on or blinking,verified,On during the lamp test at ignition on.
 0x5C5,ClusterGeneral,instrument cluster,100,PassengerAirbagOffLamp,4,1,0x08,1,0,,0=off; 1=on,matrix,
 0x5C5,ClusterGeneral,instrument cluster,100,AirbagLampWorks,4,1,0x04,1,0,,0=no; 1=yes,matrix,
 0x5C5,ClusterGeneral,instrument cluster,100,PassengerAirbagOffLampWorks,4,1,0x02,1,0,,0=no; 1=yes,matrix,
-0x5C5,ClusterGeneral,instrument cluster,100,VehicleType,5,1,0xF0,1,0,,13=B84; 15=not programmed,matrix,
+0x5C5,ClusterGeneral,instrument cluster,100,VehicleType,5,1,0xF0,1,0,,13=B84; 15=not programmed,verified,13 on our Megane II.
 0x5C5,ClusterGeneral,instrument cluster,100,ClusterWakeState,5,1,0x0C,1,0,,3=awake,matrix,
 0x5C5,ClusterGeneral,instrument cluster,100,SnowModeButton,6,1,0x80,1,0,,0=no; 1=pressed,matrix,
-0x5C5,ClusterGeneral,instrument cluster,100,ClusterLampTest,6,1,0x40,1,0,,0=no; 1=running,matrix,
+0x5C5,ClusterGeneral,instrument cluster,100,ClusterLampTest,6,1,0x40,1,0,,0=no; 1=running,verified,At ignition on.
 0x5C5,ClusterGeneral,instrument cluster,100,FuelLevel,7,1,0x7F,1,0,l,,verified,"The level swings while driving, average it."
 0x5E4,EpsGeneral,power steering,100,EpsIndexMissing,0,1,0x08,1,0,,0=no; 1=not calibrated and not indexed,matrix,
 0x5E4,EpsGeneral,power steering,100,PowerSteeringFault,0,1,0x06,1,0,,0=ok; 1=minor; 2=major; 3=diagnostic mode,matrix,
-0x5E4,EpsGeneral,power steering,100,EpsReset,0,1,0x01,1,0,,0=no; 1=just restarted,matrix,
+0x5E4,EpsGeneral,power steering,100,EpsReset,0,1,0x01,1,0,,0=no; 1=just restarted,verified,Set for a moment at every engine start.
 0x604,ObdGearbox,automatic gearbox,,ObdGearboxAnswer,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,"OBD data, contents not described."
 0x60D,UchGeneral,UCH (body control module),100,TrunkOpen,0,1,0x80,1,0,,0=no; 1=yes,verified,
 0x60D,UchGeneral,UCH (body control module),100,DoorRROpen,0,1,0x40,1,0,,0=no; 1=yes,matrix,
@@ -238,18 +238,18 @@ id,frame,sender,period_ms,signal,byte,length,mask,scale,offset,unit,values,statu
 0x60D,UchGeneral,UCH (body control module),100,TrailerPresent,3,1,0x01,1,0,,0=no; 1=yes,matrix,
 0x60D,UchGeneral,UCH (body control module),100,OutsideTemp,4,1,0xFF,1,-40,°C,255=no data,verified,
 0x60D,UchGeneral,UCH (body control module),100,CoolantTempCopy,5,1,0xFF,1,-40,°C,255=no data,verified,
-0x60D,UchGeneral,UCH (body control module),100,BlownAirSetpointFrozen,6,1,0x80,1,0,,0=no; 1=yes,matrix,
+0x60D,UchGeneral,UCH (body control module),100,BlownAirSetpointFrozen,6,1,0x80,1,0,,0=no; 1=yes,seen,
 0x60D,UchGeneral,UCH (body control module),100,DaytimeLightsRequest,6,1,0x40,1,0,,0=no; 1=yes,matrix,
 0x60D,UchGeneral,UCH (body control module),100,ReverseGear,6,1,0x30,1,0,,0=no; 1=yes; 2=invalid; 3=reserved,verified,
 0x60D,UchGeneral,UCH (body control module),100,KeyNumber,6,1,0x0F,1,0,,1=key 1; 2=key 2; 4=key 3; 8=key 4; 15=invalid,matrix,Card or key the UCH recognised.
-0x60D,UchGeneral,UCH (body control module),100,KeylessMessage,7,1,0xF8,1,0,,"0=none; 1=welcome; 2=insert card; 3=card not detected; 4=hands-free fault; 5=hands-free fault, see manual; 6=card not detected, buzzer; 7=press stop twice; 8=card reader fault, see manual; 9=press brake and start; 10=remove card, buzzer; 11=restricted card mode; 14=press brake and start or clutch; 15=selector to P or N; 16=neutral or clutch; 17=remove card; 18=boot open, insert card; 19=confirm engine stop; 20=starting; 21=pedal not held; 22=card reader fault; 28=display off",matrix,Message for the cluster.
+0x60D,UchGeneral,UCH (body control module),100,KeylessMessage,7,1,0xF8,1,0,,"0=none; 1=welcome; 2=insert card; 3=card not detected; 4=hands-free fault; 5=hands-free fault, see manual; 6=card not detected, buzzer; 7=press stop twice; 8=card reader fault, see manual; 9=press brake and start; 10=remove card, buzzer; 11=restricted card mode; 14=press brake and start or clutch; 15=selector to P or N; 16=neutral or clutch; 17=remove card; 18=boot open, insert card; 19=confirm engine stop; 20=starting; 21=pedal not held; 22=card reader fault; 28=display off",seen,Message for the cluster.
 0x60D,UchGeneral,UCH (body control module),100,KeyBatteryLow,7,1,0x04,1,0,,0=no; 1=yes,matrix,
-0x60D,UchGeneral,UCH (body control module),100,TripComputerButton,7,1,0x03,1,0,,0=none; 1=scroll forward; 2=scroll back; 3=invalid,matrix,
+0x60D,UchGeneral,UCH (body control module),100,TripComputerButton,7,1,0x03,1,0,,0=none; 1=scroll forward; 2=scroll back; 3=invalid,seen,
 0x610,ObdGas,LPG/CNG module,,ObdGasAnswer,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,"OBD data, contents not described."
 0x625,UpcGeneral,UPC (underbonnet fuse box),100,IgnitionOnUpc,0,1,0x80,1,0,,0=no; 1=yes,verified,
-0x625,UpcGeneral,UPC (underbonnet fuse box),100,StarterState,0,1,0x30,1,0,,0=off; 1=short rest; 2=long rest; 3=cranking,matrix,
+0x625,UpcGeneral,UPC (underbonnet fuse box),100,StarterState,0,1,0x30,1,0,,0=off; 1=short rest; 2=long rest; 3=cranking,verified,3 while EngineState is cranking.
 0x625,UpcGeneral,UPC (underbonnet fuse box),100,WiperMotorState,0,1,0x0C,1,0,,0=off; 1=slow; 2=fast; 3=invalid,verified,
-0x625,UpcGeneral,UPC (underbonnet fuse box),100,WiperParked,0,1,0x02,1,0,,0=no; 1=yes,matrix,
+0x625,UpcGeneral,UPC (underbonnet fuse box),100,WiperParked,0,1,0x02,1,0,,0=no; 1=yes,verified,0 only while the wipers move.
 0x625,UpcGeneral,UPC (underbonnet fuse box),100,RearDefrostOn,0,1,0x01,1,0,,0=no; 1=yes,verified,
 0x625,UpcGeneral,UPC (underbonnet fuse box),100,AcCompressorOn,1,1,0x80,1,0,,0=no; 1=yes,verified,
 0x625,UpcGeneral,UPC (underbonnet fuse box),100,PositionLightsOn,1,1,0x40,1,0,,0=no; 1=yes,verified,
@@ -259,10 +259,10 @@ id,frame,sender,period_ms,signal,byte,length,mask,scale,offset,unit,values,statu
 0x625,UpcGeneral,UPC (underbonnet fuse box),100,UpcReset,1,1,0x04,1,0,,0=no; 1=just restarted,matrix,
 0x625,UpcGeneral,UPC (underbonnet fuse box),100,WiperProtection,1,1,0x03,1,0,,0=none; 1=slow speed limited; 2=fast speed limited; 3=blocked,matrix,
 0x625,UpcGeneral,UPC (underbonnet fuse box),100,BatteryVoltage,2,1,0xFF,0.0625,0,V,,verified,Step 0.0625 V. The ECM shows about 0.3 V more over diagnostics.
-0x625,UpcGeneral,UPC (underbonnet fuse box),100,OilPressureSwitch,3,1,0x80,1,0,,0=no; 1=yes,matrix,Closed = no pressure.
+0x625,UpcGeneral,UPC (underbonnet fuse box),100,OilPressureSwitch,3,1,0x80,1,0,,0=no; 1=yes,verified,Closed = no pressure. 1 while cranking and just after the start.
 0x625,UpcGeneral,UPC (underbonnet fuse box),100,HeadlampWasherOn,3,1,0x40,1,0,,0=no; 1=yes,matrix,
-0x625,UpcGeneral,UPC (underbonnet fuse box),100,ChargeLamp,3,1,0x20,1,0,,0=no; 1=yes,matrix,
-0x625,UpcGeneral,UPC (underbonnet fuse box),100,IgnitionConfirmedUpc,3,1,0x10,1,0,,0=no; 1=yes,matrix,
+0x625,UpcGeneral,UPC (underbonnet fuse box),100,ChargeLamp,3,1,0x20,1,0,,0=no; 1=yes,verified,1 while cranking and just after the start.
+0x625,UpcGeneral,UPC (underbonnet fuse box),100,IgnitionConfirmedUpc,3,1,0x10,1,0,,0=no; 1=yes,verified,Matches IgnitionOnUpc.
 0x625,UpcGeneral,UPC (underbonnet fuse box),100,UpcWakeState,3,1,0x0C,1,0,,3=awake,matrix,
 0x625,UpcGeneral,UPC (underbonnet fuse box),100,UpcSleepReady,3,1,0x03,1,0,,1=not ready; 2=ready,verified,
 0x630,TyrePressure,tyre pressure module,,TyreStopLamp,0,1,0x80,1,0,,0=off; 1=on,matrix,Only with tyre pressure sensors.
@@ -288,7 +288,7 @@ id,frame,sender,period_ms,signal,byte,length,mask,scale,offset,unit,values,statu
 0x645,ClusterBacklight,instrument cluster,100,DashBacklightDayMax,2,1,0xFF,0.4,0,%,,matrix,
 0x651,AirbagGeneral,airbag module,100,CrashDetected,0,1,0x80,1,0,,0=no; 1=yes,matrix,
 0x651,AirbagGeneral,airbag module,100,CrashDetectionAtRisk,0,1,0x10,1,0,,0=no; 1=crash may go undetected,matrix,
-0x651,AirbagGeneral,airbag module,100,AirbagReset,0,1,0x08,1,0,,0=no; 1=just restarted,matrix,
+0x651,AirbagGeneral,airbag module,100,AirbagReset,0,1,0x08,1,0,,0=no; 1=just restarted,verified,Set for a moment at every engine start.
 0x651,AirbagGeneral,airbag module,100,AirbagLampInfoAvailable,0,1,0x04,1,0,,0=no; 1=yes,matrix,
 0x651,AirbagGeneral,airbag module,100,PassengerAirbagOff,0,1,0x02,1,0,,0=no; 1=yes,matrix,
 0x651,AirbagGeneral,airbag module,100,AirbagFault,0,1,0x01,1,0,,0=no; 1=yes,matrix,
@@ -299,11 +299,11 @@ id,frame,sender,period_ms,signal,byte,length,mask,scale,offset,unit,values,statu
 0x684,RoofGeneral,UCT (roof module),100,RoofRollerCloseRequest,0,1,0x10,1,0,,0=no; 1=yes,matrix,
 0x684,RoofGeneral,UCT (roof module),100,RoofFault,0,1,0x08,1,0,,0=no; 1=yes,matrix,Coupe-cabriolet only.
 0x684,RoofGeneral,UCT (roof module),100,WindowCommand,0,1,0x06,1,0,,0=none; 1=reserved; 2=all down; 3=all up,verified,The roof asks to move all 4 windows.
-0x684,RoofGeneral,UCT (roof module),100,RoofReset,0,1,0x01,1,0,,0=no; 1=just restarted,matrix,
+0x684,RoofGeneral,UCT (roof module),100,RoofReset,0,1,0x01,1,0,,0=no; 1=just restarted,verified,Set for a moment at every engine start.
 0x684,RoofGeneral,UCT (roof module),100,RoofConditionsMissing,1,1,0x80,1,0,,0=no; 1=yes,matrix,Conditions for moving the roof are not met.
 0x684,RoofGeneral,UCT (roof module),100,RollBarFault,1,1,0x40,1,0,,0=no; 1=yes,matrix,
 0x684,RoofGeneral,UCT (roof module),100,FinishRoofMovePrompt,1,1,0x20,1,0,,0=roof in end position; 1=finish moving the roof,matrix,
-0x684,RoofGeneral,UCT (roof module),100,RoofBuzzer,1,1,0x03,1,0,,0=off; 1=warning; 2=information,matrix,
+0x684,RoofGeneral,UCT (roof module),100,RoofBuzzer,1,1,0x03,1,0,,0=off; 1=warning; 2=information,seen,
 0x6A5,SwitchUnit,DSU (light switch unit),,SwitchPositionLightsRequest,0,1,0x20,1,0,,0=no; 1=yes,matrix,
 0x6A5,SwitchUnit,DSU (light switch unit),,SwitchDippedBeamRequest,0,1,0x10,1,0,,0=no; 1=yes,matrix,
 0x6A5,SwitchUnit,DSU (light switch unit),,SwitchMainBeamRequest,0,1,0x08,1,0,,0=no; 1=yes,matrix,
@@ -317,7 +317,7 @@ id,frame,sender,period_ms,signal,byte,length,mask,scale,offset,unit,values,statu
 0x715,ClusterBackup,instrument cluster,1000,OdometerBackup,0,3,0xFFFFFF,1,0,km,,verified,Copy of Odometer.
 0x715,ClusterBackup,instrument cluster,1000,MilState,3,1,0xC0,1,0,,0=off; 1=on; 2=blinking; 3=lamp test,verified,What the cluster shows.
 0x715,ClusterBackup,instrument cluster,1000,OilLevel,3,1,0x3C,1,0,,0=warning; 15=not available,verified,"The scale is 1-8, not 1-15."
-0x715,ClusterBackup,instrument cluster,1000,FuelLevelBackup,4,1,0xFE,1,0,l,,matrix,Use FuelLevel from 0x5C5.
+0x715,ClusterBackup,instrument cluster,1000,FuelLevelBackup,4,1,0xFE,1,0,l,,seen,Use FuelLevel from 0x5C5.
 0x715,ClusterBackup,instrument cluster,1000,ServiceDistance,5,1,0xFF,150,0,km,,verified,"DDT has frame descriptions with a step of 150 km and of 250 km. If yours disagrees with the cluster, try 250."
 0x740,DiagRequestAbs,diagnostic tool,,DiagRequestAbs,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
 0x742,DiagRequestEps,diagnostic tool,,DiagRequestEps,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
