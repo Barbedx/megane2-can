@@ -44,7 +44,7 @@ id,frame,sender,period_ms,signal,byte,length,mask,scale,offset,unit,values,statu
 0x175,GearboxTorque,automatic gearbox,,SelectorParkAllowed,7,1,0x10,1,0,,0=no; 1=yes,matrix,Shift-by-wire selector.
 0x175,GearboxTorque,automatic gearbox,,GearSelectorPosition,7,1,0x0F,1,0,,0=P; 1=R; 2=N; 3=D; 4=4; 5=3; 6=2; 7=1; 8=between P/R or N/R; 9=between N/D; 10=intermediate; 11=manual mode; 12=6; 13=7; 14=5; 15=not available,matrix,Automatic gearbox only.
 0x181,EcmFast,ECM (engine),10,EngineSpeed,0,2,0xFFFF,0.125,0,rpm,,verified,
-0x181,EcmFast,ECM (engine),10,EngineTorque,2,1,0xFF,0.5,-25,%,,verified,Percent of what is not stated. Follows the pedal and the fuel flow.
+0x181,EcmFast,ECM (engine),10,EngineTorque,2,1,0xFF,0.5,-25,%,,verified,On our car N·m = 4 x percent (matched with the ECU's own value). Follows the pedal and the fuel flow.
 0x181,EcmFast,ECM (engine),10,AcceleratorPedal,3,1,0xFF,1,0,,,verified,"Raw number, no known scale. On our car 16 = released, 252 = highest seen. Percent = (raw - released) / (highest - released) * 100."
 0x181,EcmFast,ECM (engine),10,TorqueAnticipated,4,1,0xFF,0.5,-25,%,,seen,
 0x181,EcmFast,ECM (engine),10,TorqueRequestResult,5,1,0xC0,1,0,,0=normal; 1=not exact; 2=temporarily impossible; 3=impossible,matrix,
@@ -134,7 +134,7 @@ id,frame,sender,period_ms,signal,byte,length,mask,scale,offset,unit,values,statu
 0x35D,UchSystem,UCH (body control module),100,StartButton,6,1,0x04,1,0,,0=no; 1=yes,verified,Button state only.
 0x35D,UchSystem,UCH (body control module),100,KeyType,6,1,0x02,1,0,,0=card (keyless); 1=key,matrix,
 0x35D,UchSystem,UCH (body control module),100,CanFaultMemoryAllowedUch,6,1,0x01,1,0,,0=no; 1=yes,matrix,Units may store CAN faults.
-0x374,Climate,climate control,50,BlownAirSetpoint,0,1,0xFF,1,-40,°C,255=no data,seen,"Target for the air from the vents, not the temperature the driver set."
+0x374,Climate,climate control,50,BlownAirSetpoint,0,1,0xFF,1,-40,°C,255=no data,verified,"Target for the air from the vents, not the temperature the driver set. Same value as the climate unit reports over diagnostics."
 0x374,Climate,climate control,50,ClimateReset,1,1,0x80,1,0,,0=no; 1=just restarted,verified,Set for a moment at engine start.
 0x374,Climate,climate control,50,CabinFanState,1,1,0x60,1,0,,0=off; 1=on; 2=invalid; 3=invalid,verified,
 0x374,Climate,climate control,50,AcSelected,1,1,0x10,1,0,,0=no; 1=yes,verified,
@@ -158,7 +158,7 @@ id,frame,sender,period_ms,signal,byte,length,mask,scale,offset,unit,values,statu
 0x531,GasGeneral,LPG/CNG module,,GasMinorFault,7,1,0x02,1,0,,0=no; 1=yes,matrix,LPG/CNG cars only.
 0x531,GasGeneral,LPG/CNG module,,GasMajorFault,7,1,0x01,1,0,,0=no; 1=yes,matrix,LPG/CNG cars only.
 0x551,EcmGeneral,ECM (engine),100,CoolantTemp,0,1,0xFF,1,-40,°C,255=no data,verified,
-0x551,EcmGeneral,ECM (engine),100,FuelUsedCounter,1,1,0xFF,80,0,mm³,,verified,"Wraps every 256: take the difference modulo 256. 12,500 counts = 1 l. Rises with engine load, about 1.2 l/h at idle. Scale not checked against a refuel."
+0x551,EcmGeneral,ECM (engine),100,FuelUsedCounter,1,1,0xFF,80,0,mm³,,verified,"Wraps every 256: take the difference modulo 256. 12,500 counts = 1 l. Rises with engine load, about 1.2 l/h at idle. Scale fits the drop of the tank level, not checked against a refuel."
 0x551,EcmGeneral,ECM (engine),100,IdleSpeedSetpoint,2,1,0xFF,8,0,rpm,,verified,
 0x551,EcmGeneral,ECM (engine),100,CanFaultMemoryAllowedCopy,3,1,0x80,1,0,,0=no; 1=yes,seen,Units may store CAN faults.
 0x551,EcmGeneral,ECM (engine),100,MilRequest,3,1,0x60,1,0,,0=off; 1=on; 2=blinking; 3=lamp test,verified,What the ECM asks for.
@@ -319,15 +319,15 @@ id,frame,sender,period_ms,signal,byte,length,mask,scale,offset,unit,values,statu
 0x715,ClusterBackup,instrument cluster,1000,OilLevel,3,1,0x3C,1,0,,0=warning; 15=not available,verified,"The scale is 1-8, not 1-15."
 0x715,ClusterBackup,instrument cluster,1000,FuelLevelBackup,4,1,0xFE,1,0,l,,seen,Use FuelLevel from 0x5C5.
 0x715,ClusterBackup,instrument cluster,1000,ServiceDistance,5,1,0xFF,150,0,km,,verified,"DDT has frame descriptions with a step of 150 km and of 250 km. If yours disagrees with the cluster, try 250."
-0x740,DiagRequestAbs,diagnostic tool,,DiagRequestAbs,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x742,DiagRequestEps,diagnostic tool,,DiagRequestEps,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x743,DiagRequestCluster,diagnostic tool,,DiagRequestCluster,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x744,DiagRequestClimate,diagnostic tool,,DiagRequestClimate,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x745,DiagRequestUch,diagnostic tool,,DiagRequestUch,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x747,DiagRequestNavigation,diagnostic tool,,DiagRequestNavigation,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x74B,DiagRequestRoof,diagnostic tool,,DiagRequestRoof,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x74D,DiagRequestUpc,diagnostic tool,,DiagRequestUpc,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x752,DiagRequestAirbag,diagnostic tool,,DiagRequestAirbag,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
+0x740,DiagRequestAbs,diagnostic tool,,DiagRequestAbs,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x742,DiagRequestEps,diagnostic tool,,DiagRequestEps,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x743,DiagRequestCluster,diagnostic tool,,DiagRequestCluster,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x744,DiagRequestClimate,diagnostic tool,,DiagRequestClimate,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x745,DiagRequestUch,diagnostic tool,,DiagRequestUch,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x747,DiagRequestNavigation,diagnostic tool,,DiagRequestNavigation,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x74B,DiagRequestRoof,diagnostic tool,,DiagRequestRoof,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x74D,DiagRequestUpc,diagnostic tool,,DiagRequestUpc,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x752,DiagRequestAirbag,diagnostic tool,,DiagRequestAirbag,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
 0x75E,ParkingBrake,electric parking brake,,ElectricParkingBrakeReset,0,1,0x80,1,0,,0=no; 1=just restarted,matrix,Electric parking brake only.
 0x75E,ParkingBrake,electric parking brake,,ParkingBrakeDisplayForbidden,0,1,0x40,1,0,,0=no; 1=yes,matrix,Electric parking brake only.
 0x75E,ParkingBrake,electric parking brake,,ParkingBrakeMoving,0,1,0x30,1,0,,0=no; 1=applying; 2=releasing; 3=not available,matrix,Electric parking brake only.
@@ -338,19 +338,19 @@ id,frame,sender,period_ms,signal,byte,length,mask,scale,offset,unit,values,statu
 0x75E,ParkingBrake,electric parking brake,,SelectPOrNPrompt,3,1,0x08,1,0,,0=no; 1=yes,matrix,
 0x75E,ParkingBrake,electric parking brake,,ParkingBrakeBuzzer,3,1,0x04,1,0,,0=off; 1=on,matrix,
 0x75E,ParkingBrake,electric parking brake,,ClutchPosition,3,1,0x03,1,0,,0=engaged; 1=disengaged; 2=biting zone; 3=not available,matrix,
-0x760,DiagAnswerAbs,ABS/ESP,,DiagAnswerAbs,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x762,DiagAnswerEps,power steering,,DiagAnswerEps,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x763,DiagAnswerCluster,instrument cluster,,DiagAnswerCluster,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x764,DiagAnswerClimate,climate control,,DiagAnswerClimate,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x765,DiagAnswerUch,UCH (body control module),,DiagAnswerUch,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x767,DiagAnswerNavigation,navigation,,DiagAnswerNavigation,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x76B,DiagAnswerRoof,UCT (roof module),,DiagAnswerRoof,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x76D,DiagAnswerUpc,UPC (underbonnet fuse box),,DiagAnswerUpc,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x772,DiagAnswerAirbag,airbag module,,DiagAnswerAirbag,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x7D0,DiagRequestAll,diagnostic tool,,DiagRequestAll,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x7E0,DiagRequestEcm,diagnostic tool,,DiagRequestEcm,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x7E1,DiagRequestGearbox,diagnostic tool,,DiagRequestGearbox,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x7E2,DiagRequestGas,diagnostic tool,,DiagRequestGas,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x7E8,DiagAnswerEcm,ECM (engine),,DiagAnswerEcm,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x7E9,DiagAnswerGearbox,automatic gearbox,,DiagAnswerGearbox,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
-0x7EA,DiagAnswerGas,LPG/CNG module,,DiagAnswerGas,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are not in this file.
+0x760,DiagAnswerAbs,ABS/ESP,,DiagAnswerAbs,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x762,DiagAnswerEps,power steering,,DiagAnswerEps,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x763,DiagAnswerCluster,instrument cluster,,DiagAnswerCluster,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x764,DiagAnswerClimate,climate control,,DiagAnswerClimate,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x765,DiagAnswerUch,UCH (body control module),,DiagAnswerUch,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x767,DiagAnswerNavigation,navigation,,DiagAnswerNavigation,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x76B,DiagAnswerRoof,UCT (roof module),,DiagAnswerRoof,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x76D,DiagAnswerUpc,UPC (underbonnet fuse box),,DiagAnswerUpc,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x772,DiagAnswerAirbag,airbag module,,DiagAnswerAirbag,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x7D0,DiagRequestAll,diagnostic tool,,DiagRequestAll,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x7E0,DiagRequestEcm,diagnostic tool,,DiagRequestEcm,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x7E1,DiagRequestGearbox,diagnostic tool,,DiagRequestGearbox,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x7E2,DiagRequestGas,diagnostic tool,,DiagRequestGas,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x7E8,DiagAnswerEcm,ECM (engine),,DiagAnswerEcm,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x7E9,DiagAnswerGearbox,automatic gearbox,,DiagAnswerGearbox,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.
+0x7EA,DiagAnswerGas,LPG/CNG module,,DiagAnswerGas,0,8,0xFFFFFFFFFFFFFFFF,1,0,,,matrix,Diagnostic traffic. Parameters are in diag.csv.

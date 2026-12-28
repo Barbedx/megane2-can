@@ -2,21 +2,23 @@
 
 [Українською](README.uk.md)
 
-What each CAN ID on a Megane II means: speed, rpm, temperatures, fuel, doors, lights, steering and more. For people building a trip computer, and for the AI that helps them. Reading only, there are no commands to send.
+What each CAN ID on a Megane II means: speed, rpm, temperatures, fuel, doors, lights, steering and more. For people building a trip computer, and for the AI that helps them. Also what each ECU answers over diagnostics. Reading only, no commands.
 
-- [signals.csv](signals.csv): the table, one row per signal
-- [megane2-can.xlsx](megane2-can.xlsx): the same table with Ukrainian columns
+- [signals.csv](signals.csv): what the car sends by itself, one row per signal
+- [diag.csv](diag.csv): what the ECUs tell when asked, one row per parameter
+- [ecus.csv](ecus.csv): ECU variants of the Megane II, to find out which one you have
+- [megane2-can.xlsx](megane2-can.xlsx): the same three tables with Ukrainian columns
 - [SKILL.md](SKILL.md): tells an AI agent how to use the table
 
 ## Install as a skill
 
 - **Claude Code:** `git clone https://github.com/Barbedx/megane2-can ~/.claude/skills/renault-megane-2-can`
 - **claude.ai:** download the zip from [Releases](https://github.com/Barbedx/megane2-can/releases/latest) and upload it as a skill.
-- **Any other AI:** attach `SKILL.md` and `signals.csv` to the chat.
+- **Any other AI:** attach `SKILL.md` and the three csv files to the chat.
 
 ## How far to trust it
 
-The `status` column says it: `verified` was checked on one car (coupe-cabriolet, phase 1, petrol, manual), `seen` changes in that car's recordings but its meaning was not checked, `matrix` comes from Renault's list of frames only.
+The `status` column says it: `verified` was checked on one car (coupe-cabriolet, phase 1, petrol, manual), `seen` changes in that car's recordings but its meaning was not checked, `matrix` and `ddt` come from Renault's own descriptions only.
 
 ## Suggest a row
 
