@@ -1,47 +1,25 @@
-# CAN Megane II: що який ID означає
+# Renault Megane II CAN bus
 
-[English](README.en.md)
+[Українською](README.uk.md)
 
-Таблиця кадрів і сигналів основної CAN-шини Renault Megane II: швидкість, оберти, температури, пальне, двері, світло, кермо, дах та інше. Для тих, хто робить свій бортовий комп'ютер.
+What each CAN ID on a Megane II means: speed, rpm, temperatures, fuel, doors, lights, steering and more. For people building a trip computer, and for the AI that helps them. Reading only, there are no commands to send.
 
-> **Лише для читання шини.** Команд, щоб щось увімкнути чи запустити, тут немає навмисно: на цій самій шині мотор, ABS і підсилювач керма. Ставте CAN-контролер у режим «тільки слухати».
+- [signals.csv](signals.csv): the table, one row per signal
+- [megane2-can.xlsx](megane2-can.xlsx): the same table with Ukrainian columns
+- [SKILL.md](SKILL.md): tells an AI agent how to use the table
 
-## Що взяти
+## Install as a skill
 
-| Файл | Для чого |
-|---|---|
-| [megane2-can.xlsx](download/megane2-can.xlsx) | подивитись очима: сигнали, кадри, нюанси |
-| [megane2-can.dbc](download/megane2-can.dbc) | імпорт у SavvyCAN та інші програми |
-| [renault-megane-2-can.zip](download/renault-megane-2-can.zip) | скіл для Claude |
-| [megane2-can.md](download/megane2-can.md) | один файл для будь-якого іншого ШІ: прикріпіть його до чату |
+- **Claude Code:** `git clone https://github.com/Barbedx/megane2-can ~/.claude/skills/renault-megane-2-can`
+- **claude.ai:** download the zip from [Releases](https://github.com/Barbedx/megane2-can/releases/latest) and upload it as a skill.
+- **Any other AI:** attach `SKILL.md` and `signals.csv` to the chat.
 
-## Як поставити скіл
+## How far to trust it
 
-- **claude.ai:** Plugins → Add → Upload plugin, виберіть zip. У старому меню: Customize → Skills → + → Upload a skill. У налаштуваннях має бути ввімкнене виконання коду (Settings → Capabilities).
-- **Claude Code:** розпакуйте zip у `~/.claude/skills/`, щоб вийшло `~/.claude/skills/renault-megane-2-can/SKILL.md`.
+The `status` column says it: `verified` was checked on one car (coupe-cabriolet, phase 1, petrol, manual), `matrix` comes from Renault's list of frames and was not checked.
 
-Далі питайте звичайними словами: «який ID у швидкості?», «розшифруй кадр 0x60D …».
+## Suggest a row
 
-## Наскільки цьому вірити
+Open an issue with the ID, byte, mask, meaning, your car (phase, body, engine, gearbox) and a few frames before and after the change. Megane II only. Leave out the VIN, mileage, places and dates.
 
-Кожен сигнал має статус:
-
-- **перевірено на машині:** звірено на одній Megane II (фаза 1, купе-кабріолет, бензин, механіка);
-- **з матриці, на машині не перевірено:** місце поля відоме з документа виробника;
-- **припущення:** з чужої таблиці або здогад;
-- **повідомили, не перевірено:** надіслала інша людина.
-
-На іншій комплектації щось може відрізнятися. Знайшли нове або помилку: [як додати свій сигнал](CONTRIBUTING.md).
-
-## Як це зібрано
-
-Джерело одне: `data/signals.csv`, `data/frames.csv`, `data/nuances.md`. Решту збирає скрипт, руками її не правлять:
-
-```
-pip install -r requirements.txt
-python tools/build.py
-```
-
-## Права
-
-Код: MIT ([LICENSE](LICENSE)). Таблиця й тексти: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.uk), тобто користуйтесь вільно, вказавши джерело. Проєкт не пов'язаний із Renault, назви належать їхнім власникам. Користуєтесь на свій ризик.
+Table and texts: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [LICENSE](LICENSE) (MIT) covers any code. Not affiliated with Renault. Use at your own risk.
